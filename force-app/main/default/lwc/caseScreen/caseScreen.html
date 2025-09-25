@@ -1,0 +1,67 @@
+<template>
+    <lightning-card title="Create Support Case" icon-name="standard:case">
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-wrap slds-gutters">
+
+                
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2">
+                    <lightning-combobox
+                        label="Product Family"
+                        value={selectedFamily}
+                        options={familyOptions}
+                        placeholder="Select Family"
+                        onchange={handleFamilyChange}>
+                    </lightning-combobox>
+
+                    <lightning-combobox
+                        label="Product Name"
+                        value={selectedProduct}
+                        options={productOptions}
+                        placeholder="Select Product"
+                        disabled={disableProduct}
+                        onchange={handleProductChange}
+                        class="slds-m-top_small">
+                    </lightning-combobox>
+
+                    <lightning-combobox
+                        label="Issue Type"
+                        value={selectedIssue}
+                        options={issueOptions}
+                        placeholder="Select Issue"
+                        disabled={disableIssue}
+                        onchange={handleIssueChange}
+                        class="slds-m-top_small">
+                    </lightning-combobox>
+
+                    <div class="slds-m-top_medium">
+                        <lightning-button
+                            label="Create New Case"
+                            variant="brand"
+                            disabled={isButtonDisabled}
+                            onclick={createCase}>
+                        </lightning-button>
+                    </div>
+                </div>
+
+
+                <div class="slds-col slds-size_1-of-1 slds-large-size_1-of-2 slds-m-top_medium slds-large-m-top_none">
+                    <p class="slds-text-heading_small slds-m-bottom_small"><b>Relevant Articles</b></p>
+
+                    <template if:true={articles}>
+                        <template for:each={articles} for:item="art">
+                            <div key={art.title} class="slds-box slds-box_x-small slds-theme_default slds-m-bottom_small">
+                                <a href={art.url} target="_blank" class="slds-text-heading_small">{art.title}</a>
+                                <div class="slds-text-body_small slds-m-top_x-small">{art.summary}</div>
+                            </div>
+                        </template>
+                    </template>
+
+                    <template if:false={articles}>
+                        <p class="slds-text-body_small slds-text-color_weak">Select a Product Family to see relevant articles.</p>
+                    </template>
+                </div>
+
+            </div>
+        </div>
+    </lightning-card>
+</template>
